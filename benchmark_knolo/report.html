@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WasteLens Report — knolo-core (real OSS benchmark)</title>
+<style>
+  :root { --bg:#061310; --card:#0d211b; --border:#1b3b31; --text:#e8fff7; --muted:#8eb8aa; --green:#34d399; --amber:#fbbf24; --red:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 20px; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; border-bottom:1px solid var(--border); padding-bottom:20px; }
+  .grade { font-size:2.2rem; font-weight:800; padding:10px 22px; border-radius:14px; background:linear-gradient(135deg,#059669,#10b981); color:#022c22; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:24px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .label { color:var(--muted); font-size:0.82rem; }
+  .val { font-size:1.55rem; font-weight:800; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  th, td { padding:11px 13px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; font-size:0.88rem; }
+  th { background:#0a1a15; color:var(--muted); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.74rem; font-weight:700; }
+  .badge.high { background:#7f1d1d; color:#fecaca; }
+  .badge.medium { background:#713f12; color:#fef08a; }
+  .badge.low { background:#1e3a5f; color:#bfdbfe; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:0.82rem; color:#6ee7b7; }
+  .reason { font-size:0.8rem; color:var(--muted); margin-top:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div style="color:var(--green);font-weight:700;letter-spacing:.08em;font-size:.8rem;">WASTELENS — RETHINKING DIGITAL WASTE</div>
+      <h1 style="margin:4px 0 0;">knolo-core (real OSS benchmark)</h1>
+      <div style="color:var(--muted);font-size:.88rem;">Scanned 2026-12-19T06:05:41+00:00 · WasteLens v1.0.0</div>
+    </div>
+    <div class="grade">30/100 (F)</div>
+  </header>
+  <div class="grid">
+    <div class="card"><div class="label">Measurable Waste</div><div class="val" style="color:var(--amber);">19.4 MB (60.43%)</div></div>
+    <div class="card"><div class="label">Bandwidth Saved / yr</div><div class="val" style="color:var(--green);">113.953 GB</div></div>
+    <div class="card"><div class="label">Energy Saved / yr</div><div class="val" style="color:var(--green);">6.837 kWh</div></div>
+    <div class="card"><div class="label">CO₂e Avoided / yr</div><div class="val" style="color:var(--green);">2.393 kg</div></div>
+    <div class="card"><div class="label">Est. Cost Saved / yr</div><div class="val">$10.26</div></div>
+  </div>
+  <h2>Findings (185)</h2>
+  <table>
+    <thead><tr><th>Severity</th><th>Category</th><th style="text-align:right;">Wasted</th><th>Path &amp; Reason</th><th>Recommended Action</th></tr></thead>
+    <tbody><tr>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Oversized File</td>
+          <td style="text-align:right;font-weight:700;">9.5 MB</td>
+          <td><code>experiments/kar-theory/results/results.json</code><div class="reason">File is 9.5 MB; bloats every git clone and CI build.</div></td>
+          <td>Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases.</td>
+        </tr><tr>
+          <td><span class="badge high">HIGH</span></td>
+          <td>Oversized File</td>
+          <td style="text-align:right;font-weight:700;">7.0 MB</td>
+          <td><code>experiments/kar-theory/fixtures/instances.json</code><div class="reason">File is 7.0 MB; bloats every git clone and CI build.</div></td>
+          <td>Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Oversized File</td>
+          <td style="text-align:right;font-weight:700;">2.0 MB</td>
+          <td><code>experiments/kar-semantics/results/results.json</code><div class="reason">File is 2.0 MB; bloats every git clone and CI build.</div></td>
+          <td>Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">127.0 KB</td>
+          <td><code>packages/core-rust/src/lib.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/lib.rs` (sha256:0ddabb0609).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/lib.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">57.7 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/v5.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">55.3 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_v5.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">43.8 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_kar_kite.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">39.1 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kar_model.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">38.9 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kar_session.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">36.8 KB</td>
+          <td><code>packages/core-rust/src/kar/session.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/session.rs` (sha256:1ddada3592).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/session.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">33.1 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_runtime.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">31.8 KB</td>
+          <td><code>packages/core-rust/src/kar/model.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/model.rs` (sha256:3d4484fba7).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/model.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">30.0 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kite.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">29.8 KB</td>
+          <td><code>packages/core-rust/src/kite/mod.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kite/mod.rs` (sha256:be06a349e1).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kite/mod.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">26.3 KB</td>
+          <td><code>packages/core-rust/tests/fixtures/kite-v1/cases.json</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/tests/fixtures/kite-v1/cases.json` (sha256:cfe4eb5fdd).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/tests/fixtures/kite-v1/cases.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">26.2 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_v5.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">25.5 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kar_cover.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">22.1 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/jsoncanon.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">20.0 KB</td>
+          <td><code>packages/core-rust/src/kar/cover.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/cover.rs` (sha256:b3fa0d5d48).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/cover.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">19.5 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/runtime.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">18.5 KB</td>
+          <td><code>examples/atomic_agents/__pycache__/test_atomic_agents_knolo.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">16.9 KB</td>
+          <td><code>packages/icp-canister/src/lib.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/src/lib.rs` (sha256:1587bae785).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/src/lib.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">16.6 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_kar_kite.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">15.5 KB</td>
+          <td><code>examples/griptape/__pycache__/test_griptape_knolo.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">14.3 KB</td>
+          <td><code>packages/core-rust/src/kar/json.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/json.rs` (sha256:faece3e952).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/json.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">13.5 KB</td>
+          <td><code>packages/icp-canister/Cargo.lock</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/Cargo.lock` (sha256:61a94605ca).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/Cargo.lock` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">13.1 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kar_closure.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">12.9 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_runtime.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">12.5 KB</td>
+          <td><code>packages/core-rust/src/kar/closure.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/closure.rs` (sha256:8c6d9904d0).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/closure.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">11.5 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/kar_eval.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">11.1 KB</td>
+          <td><code>packages/core-python/setuptools/__pycache__/build_meta.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">10.9 KB</td>
+          <td><code>examples/griptape/__pycache__/knolo_tool.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">10.7 KB</td>
+          <td><code>packages/core-rust/src/kar/evaluate.rs</code><div class="reason">Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/evaluate.rs` (sha256:6dbab00672).</div></td>
+          <td>Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/evaluate.rs` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">7.5 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_json_syntax.cpython-312-pytest-9.2.0.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">7.3 KB</td>
+          <td><code>packages/mastra/src/evidence.ts</code><div class="reason">Exact byte-for-byte duplicate of `packages/ai-sdk/src/evidence.ts` (sha256:1c0679906f).</div></td>
+          <td>Reference `packages/ai-sdk/src/evidence.ts` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">7.0 KB</td>
+          <td><code>examples/atomic_agents/__pycache__/knolo_tool.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">6.6 KB</td>
+          <td><code>packages/cli/templates/icp-knowledge-canister/frontend/src/App.tsx</code><div class="reason">Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/App.tsx` (sha256:f7f45d4cb2).</div></td>
+          <td>Reference `examples/icp-knowledge-canister/frontend/src/App.tsx` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">6.1 KB</td>
+          <td><code>packages/core-python/.pytest_cache/v/cache/nodeids</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">5.3 KB</td>
+          <td><code>domains/contracts/fixtures/vocabulary.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/vocabulary.json` (sha256:ec8175b3e7).</div></td>
+          <td>Reference `domains/contracts-v2/fixtures/vocabulary.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">5.0 KB</td>
+          <td><code>packages/core-python/tests/__pycache__/test_json_syntax.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">4.2 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/models.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">4.2 KB</td>
+          <td><code>packages/cli/templates/icp-knowledge-canister/frontend/src/app.css</code><div class="reason">Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/app.css` (sha256:c3929fe0be).</div></td>
+          <td>Reference `examples/icp-knowledge-canister/frontend/src/app.css` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">3.9 KB</td>
+          <td><code>domains/operations/fixtures/vocabulary.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/vocabulary.json` (sha256:ebd63f81e8).</div></td>
+          <td>Reference `domains/operations-v2/fixtures/vocabulary.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">3.5 KB</td>
+          <td><code>domains/policy/fixtures/vocabulary.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/vocabulary.json` (sha256:8e1a051252).</div></td>
+          <td>Reference `domains/policy-v2/fixtures/vocabulary.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">3.3 KB</td>
+          <td><code>packages/cli/templates/icp-knowledge-canister/frontend/src/canister.ts</code><div class="reason">Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/canister.ts` (sha256:22b57a99ae).</div></td>
+          <td>Reference `examples/icp-knowledge-canister/frontend/src/canister.ts` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">2.7 KB</td>
+          <td><code>examples/kar-v6/policy/knowledge.knolo</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/policy/dossier/knowledge.knolo` (sha256:bdfb04db3f).</div></td>
+          <td>Reference `examples/kar-v6/policy/dossier/knowledge.knolo` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">2.7 KB</td>
+          <td><code>examples/kar-v6/contracts/knowledge.knolo</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/contracts/dossier/knowledge.knolo` (sha256:5b5e852478).</div></td>
+          <td>Reference `examples/kar-v6/contracts/dossier/knowledge.knolo` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.9 KB</td>
+          <td><code>examples/kar-v6/operations/knowledge.knolo</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/operations/dossier/knowledge.knolo` (sha256:9936c7e25d).</div></td>
+          <td>Reference `examples/kar-v6/operations/dossier/knowledge.knolo` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.9 KB</td>
+          <td><code>examples/kar-v6/contracts/knowledge.kar.json</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/contracts/dossier/knowledge.kar.json` (sha256:588157a95d).</div></td>
+          <td>Reference `examples/kar-v6/contracts/dossier/knowledge.kar.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.9 KB</td>
+          <td><code>examples/kar-v6/policy/knowledge.kar.json</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/policy/dossier/knowledge.kar.json` (sha256:0aa36ccbea).</div></td>
+          <td>Reference `examples/kar-v6/policy/dossier/knowledge.kar.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.8 KB</td>
+          <td><code>packages/cli/templates/icp-knowledge-canister/frontend/vite.config.ts</code><div class="reason">Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/vite.config.ts` (sha256:a9f830aefd).</div></td>
+          <td>Reference `examples/icp-knowledge-canister/frontend/vite.config.ts` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">1.6 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/__init__.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">1.4 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/errors.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.3 KB</td>
+          <td><code>domains/contracts-v4/fixtures/vocabulary.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/vocabulary.json` (sha256:b24ad75b05).</div></td>
+          <td>Reference `domains/contracts-v3/fixtures/vocabulary.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.2 KB</td>
+          <td><code>examples/kar-v6/operations/knowledge.kar.json</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-v6/operations/dossier/knowledge.kar.json` (sha256:ef5ebfc060).</div></td>
+          <td>Reference `examples/kar-v6/operations/dossier/knowledge.kar.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.2 KB</td>
+          <td><code>domains/contracts/fixtures/conflict.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/conflict.json` (sha256:9cce72593a).</div></td>
+          <td>Reference `domains/contracts-v2/fixtures/conflict.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge low">LOW</span></td>
+          <td>Cache &amp; Temp Artifacts</td>
+          <td style="text-align:right;font-weight:700;">1.2 KB</td>
+          <td><code>packages/core-python/src/knolo/__pycache__/tokenize.cpython-312.pyc</code><div class="reason">Generated cache/temp/log file that should not live in source control.</div></td>
+          <td>Delete locally and add pattern to .gitignore.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.1 KB</td>
+          <td><code>examples/kar-producers/mixed/plan.json</code><div class="reason">Exact byte-for-byte duplicate of `examples/kar-producers/contracts/plan.json` (sha256:3ff612738c).</div></td>
+          <td>Reference `examples/kar-producers/contracts/plan.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.1 KB</td>
+          <td><code>domains/policy/fixtures/conflict.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/conflict.json` (sha256:1f7be15d6c).</div></td>
+          <td>Reference `domains/policy-v2/fixtures/conflict.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.1 KB</td>
+          <td><code>domains/operations/fixtures/conflict.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/conflict.json` (sha256:27457ff885).</div></td>
+          <td>Reference `domains/operations-v2/fixtures/conflict.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.1 KB</td>
+          <td><code>packages/cli/templates/icp-knowledge-canister/frontend/src/canisterConfig.test.ts</code><div class="reason">Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/canisterConfig.test.ts` (sha256:0659e92432).</div></td>
+          <td>Reference `examples/icp-knowledge-canister/frontend/src/canisterConfig.test.ts` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.1 KB</td>
+          <td><code>domains/contracts/fixtures/opposition.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/opposition.json` (sha256:809eee3f81).</div></td>
+          <td>Reference `domains/contracts-v2/fixtures/opposition.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v3/plans/showcase-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).</div></td>
+          <td>Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v4/plans/showcase-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).</div></td>
+          <td>Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts/plans/showcase-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).</div></td>
+          <td>Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts/fixtures/qualification.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/qualification.json` (sha256:b94bd4975a).</div></td>
+          <td>Reference `domains/contracts-v2/fixtures/qualification.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/operations/fixtures/opposition.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/opposition.json` (sha256:b29b7afdd8).</div></td>
+          <td>Reference `domains/operations-v2/fixtures/opposition.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/policy/fixtures/opposition.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/opposition.json` (sha256:9d12da0154).</div></td>
+          <td>Reference `domains/policy-v2/fixtures/opposition.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/operations/fixtures/qualification.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/qualification.json` (sha256:ec69719044).</div></td>
+          <td>Reference `domains/operations-v2/fixtures/qualification.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/policy-v4/fixtures/vocabulary.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/vocabulary.json` (sha256:7f38f273a4).</div></td>
+          <td>Reference `domains/policy-v3/fixtures/vocabulary.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v2/plans/termination-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v3/plans/balanced-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v3/plans/termination-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v4/plans/balanced-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v4/plans/termination-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts/plans/balanced-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts/plans/termination-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).</div></td>
+          <td>Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v3/plans/qualification-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).</div></td>
+          <td>Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts-v4/plans/qualification-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).</div></td>
+          <td>Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy.</td>
+        </tr><tr>
+          <td><span class="badge medium">MEDIUM</span></td>
+          <td>Duplicate Blobs</td>
+          <td style="text-align:right;font-weight:700;">1.0 KB</td>
+          <td><code>domains/contracts/plans/qualification-review.json</code><div class="reason">Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).</div></td>
+          <td>Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy.</td>
+        </tr></tbody>
+  </table>
+</div>
+</body>
+</html>

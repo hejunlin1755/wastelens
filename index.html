@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteLens — Rethinking Digital &amp; Compute Waste</title>
+  <style>
+    :root {
+      --bg: #05110e;
+      --panel: #0c201a;
+      --border: #1a3b31;
+      --text: #e9fff7;
+      --muted: #8bb8a9;
+      --green: #34d399;
+      --emerald: #059669;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0f3328 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.5; min-height: 100vh;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--green); }
+    h1 { margin: 8px 0 8px; font-size: 2.15rem; }
+    .sub { color: var(--muted); max-width: 640px; margin: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      border: 1px solid transparent; border-radius: 10px; font-weight: 700;
+      padding: 11px 18px; font-size: 0.94rem; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--green); color: #022c22; }
+    .btn-primary:hover { background: #6ee7b7; }
+    .btn-ghost { background: var(--panel); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--green); }
+    .slider-box { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; color: var(--muted); }
+    .grade-card { background: linear-gradient(135deg, #059669, #34d399); color: #022c22; border-radius: 16px; padding: 14px 24px; text-align: center; min-width: 170px; }
+    .grade-val { font-size: 2.2rem; font-weight: 900; line-height: 1.1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin: 20px 0; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .label { color: var(--muted); font-size: 0.8rem; }
+    .val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .bars { margin: 20px 0; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #081813; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #059669, #34d399); border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.87rem; vertical-align: top; }
+    th { background: #081713; color: var(--muted); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
+    .badge.high { background: #7f1d1d; color: #fecaca; }
+    .badge.medium { background: #713f12; color: #fef08a; }
+    .badge.low { background: #1e3a5f; color: #bfdbfe; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 0.81rem; color: #6ee7b7; word-break: break-all; }
+    .note { font-size: 0.8rem; color: var(--muted); margin-top: 22px; }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ARBITER HACKS V1 · THEME TRACK: RETHINKING WASTE</div>
+        <h1>WasteLens</h1>
+        <p class="sub">
+          Measure hidden <strong>digital &amp; compute waste</strong> inside any repository —
+          exact SHA-256 duplicate blobs, oversized unoptimized assets, and leaked cache/temp artifacts —
+          translated into annual <strong>bandwidth, kWh, kg CO₂e, and cloud egress dollars</strong>.
+          100% client-side in your browser: zero files uploaded.
+        </p>
+      </div>
+      <div class="grade-card">
+        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;">EFFICIENCY SCORE</div>
+        <div class="grade-val" id="scoreVal">--</div>
+        <div style="font-size:0.82rem;font-weight:700;" id="gradeSub">Run a scan</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <label class="btn btn-primary">
+        Select Local Folder to Audit
+        <input type="file" id="folderInput" webkitdirectory directory multiple />
+      </label>
+      <button class="btn btn-ghost" id="sampleBtn" type="button">Load Sample Repo Audit</button>
+      <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON Report</button>
+      <div class="slider-box">
+        <span>Clones / CI runs per month:</span>
+        <input type="range" id="runsSlider" min="50" max="5000" step="50" value="300" />
+        <strong id="runsLabel" style="color:var(--green);">300</strong>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="label">Measurable Waste</div><div class="val" style="color:var(--amber);" id="wasteVal">--</div></div>
+      <div class="card"><div class="label">Bandwidth Saved / yr</div><div class="val" style="color:var(--green);" id="bwVal">--</div></div>
+      <div class="card"><div class="label">Energy Saved / yr</div><div class="val" style="color:var(--green);" id="kwhVal">--</div></div>
+      <div class="card"><div class="label">CO₂e Avoided / yr</div><div class="val" style="color:var(--green);" id="co2Val">--</div></div>
+      <div class="card"><div class="label">Est. Cloud Cost Saved / yr</div><div class="val" id="usdVal">--</div></div>
+    </div>
+
+    <div class="card bars">
+      <h3 style="margin:0 0 12px;">Waste Breakdown by Category</h3>
+      <div id="categoryBars"><div style="color:var(--muted);">No data yet.</div></div>
+    </div>
+
+    <h2>Actionable Waste Findings (<span id="findingCount">0</span>)</h2>
+    <table>
+      <thead><tr><th>Severity</th><th>Category</th><th style="text-align:right;">Wasted</th><th>Path &amp; Detail</th><th>Fix</th></tr></thead>
+      <tbody id="findingsBody"><tr><td colspan="5" style="color:var(--muted);text-align:center;padding:24px;">Choose a folder or click "Load Sample Repo Audit".</td></tr></tbody>
+    </table>
+
+    <p class="note">
+      Emission model: conservative transfer estimate of <code>0.06 kWh/GB</code> × <code>0.35 kg CO₂e/kWh</code> global grid average;
+      cloud egress proxy <code>$0.09/GB</code>. CLI engine &amp; source:
+      <a href="https://github.com/hejunlin1755/wastelens" style="color:var(--green);">github.com/hejunlin1755/wastelens</a>.
+    </p>
+  </div>
+
+  <script>
+    const KWH_PER_GB = 0.06;
+    const KG_CO2_PER_KWH = 0.35;
+    const WASTE_EXTS = new Set([".log",".tmp",".bak",".old",".orig",".swp",".swo",".pyc",".pyo",".pyd",".cache",".pid"]);
+    const WASTE_DIRS = new Set(["__pycache__",".pytest_cache",".mypy_cache",".ruff_cache","htmlcov",".cache",".parcel-cache",".turbo"]);
+    let currentReport = null;
+
+    function fmtBytes(n) {
+      if (n < 1024) return `${n} B`;
+      const units = ["KB","MB","GB"];
+      let v = n / 1024, i = 0;
+      while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+      return `${v.toFixed(1)} ${units[i]}`;
+    }
+
+    function computeImpact(wastedBytes, runs) {
+      const gbYear = (wastedBytes / (1024 ** 3)) * runs * 12;
+      const kwhYear = gbYear * KWH_PER_GB;
+      return {
+        gbYear: +gbYear.toFixed(2),
+        kwhYear: +kwhYear.toFixed(2),
+        co2Year: +(kwhYear * KG_CO2_PER_KWH).toFixed(2),
+        usdYear: +(gbYear * 0.09).toFixed(2),
+      };
+    }
+
+    function render(report) {
+      currentReport = report;
+      const runs = Number(document.getElementById("runsSlider").value);
+      const imp = computeImpact(report.wastedBytes, runs);
+      const wastePct = report.totalBytes ? (report.wastedBytes / report.totalBytes) * 100 : 0;
+      const score = Math.max(0, Math.min(100, Math.round(100 - wastePct - Math.min(report.findings.length, 20) * 0.5)));
+      const grade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 65 ? "C" : score >= 50 ? "D" : "F";
+
+      document.getElementById("scoreVal").textContent = `${score}`;
+      document.getElementById("gradeSub").textContent = `Grade ${grade} · ${report.projectName}`;
+      document.getElementById("wasteVal").textContent = `${fmtBytes(report.wastedBytes)} (${wastePct.toFixed(1)}%)`;
+      document.getElementById("bwVal").textContent = `${imp.gbYear} GB`;
+      document.getElementById("kwhVal").textContent = `${imp.kwhYear} kWh`;
+      document.getElementById("co2Val").textContent = `${imp.co2Year} kg`;
+      document.getElementById("usdVal").textContent = `$${imp.usdYear}`;
+      document.getElementById("findingCount").textContent = report.findings.length;
+
+      const byCat = {};
+      for (const f of report.findings) byCat[f.category] = (byCat[f.category] || 0) + f.wastedBytes;
+      const catEntries = Object.entries(byCat).sort((a,b) => b[1] - a[1]);
+      const maxCat = catEntries.length ? Math.max(...catEntries.map(e => e[1]), 1) : 1;
+      document.getElementById("categoryBars").innerHTML = catEntries.length
+        ? catEntries.map(([cat, bytes]) => `
+          <div class="bar-row">
+            <div class="bar-head"><span>${cat}</span><strong>${fmtBytes(bytes)}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (bytes/maxCat)*100)}%"></div></div>
+          </div>`).join("")
+        : `<div style="color:var(--green);">Zero measurable waste detected!</div>`;
+
+      document.getElementById("findingsBody").innerHTML = report.findings.slice(0, 80).map(f => `
+        <tr>
+          <td><span class="badge ${f.severity.toLowerCase()}">${f.severity}</span></td>
+          <td>${f.category}</td>
+          <td style="text-align:right;font-weight:700;">${fmtBytes(f.wastedBytes)}</td>
+          <td><code>${f.path}</code><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">${f.reason}</div></td>
+          <td>${f.action}</td>
+        </tr>`).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--green);padding:20px;">Clean repository!</td></tr>`;
+    }
+
+    async function sha256Hex(file) {
+      const buf = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", buf);
+      return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    document.getElementById("folderInput").addEventListener("change", async (ev) => {
+      const files = [...ev.target.files].filter(f => !f.webkitRelativePath.includes("/.git/"));
+      if (!files.length) return;
+      const projectName = files[0].webkitRelativePath.split("/")[0] || "Local Repo";
+      const hashMap = new Map();
+      const findings = [];
+      let totalBytes = 0;
+
+      for (const file of files) {
+        const rel = file.webkitRelativePath || file.name;
+        const size = file.size;
+        totalBytes += size;
+        const parts = rel.split("/");
+        const lower = file.name.toLowerCase();
+        const dot = lower.lastIndexOf(".");
+        const ext = dot >= 0 ? lower.slice(dot) : "";
+        const inWasteDir = parts.some(p => WASTE_DIRS.has(p));
+
+        if (inWasteDir || WASTE_EXTS.has(ext) || lower === ".ds_store") {
+          findings.push({ severity: size > 10240 ? "MEDIUM" : "LOW", category: "Cache & Temp Artifacts", wastedBytes: size, path: rel, reason: "Generated cache/temp/log artifact in repo.", action: "Delete and add pattern to .gitignore." });
+          continue;
+        }
+        if (size >= 1024 * 1024) {
+          findings.push({ severity: size >= 5 * 1024 * 1024 ? "HIGH" : "MEDIUM", category: "Oversized Asset", wastedBytes: size, path: rel, reason: `Large file (${fmtBytes(size)}) bloats every clone & CI job.`, action: "Compress or move to Git LFS / CDN / Releases." });
+        }
+        if (size >= 256 && size <= 32 * 1024 * 1024) {
+          const h = await sha256Hex(file);
+          if (!hashMap.has(h)) hashMap.set(h, []);
+          hashMap.get(h).push({ rel, size });
+        }
+      }
+
+      for (const [h, entries] of hashMap.entries()) {
+        if (entries.length > 1) {
+          entries.sort((a, b) => a.rel.localeCompare(b.rel));
+          const canon = entries[0];
+          for (let i = 1; i < entries.length; i++) {
+            findings.push({
+              severity: entries[i].size >= 262144 ? "HIGH" : "MEDIUM",
+              category: "Duplicate Blobs",
+              wastedBytes: entries[i].size,
+              path: entries[i].rel,
+              reason: `Exact SHA-256 duplicate of ${canon.rel} (${h.slice(0, 10)}).`,
+              action: `Deduplicate and reference ${canon.rel}.`,
+            });
+          }
+        }
+      }
+
+      findings.sort((a, b) => b.wastedBytes - a.wastedBytes);
+      const perFile = {};
+      for (const f of findings) perFile[f.path] = Math.max(perFile[f.path] || 0, f.wastedBytes);
+      const wastedBytes = Object.values(perFile).reduce((a, b) => a + b, 0);
+      render({ projectName, totalBytes, wastedBytes, findings });
+    });
+
+    function loadSample() {
+      const findings = [
+        { severity: "HIGH", category: "Oversized Asset", wastedBytes: 14 * 1024 * 1024, path: "public/hero-demo-raw.mp4", reason: "Uncompressed 14 MB video bundled in source tree.", action: "Host on CDN or convert to H.265/WebM streaming." },
+        { severity: "HIGH", category: "Duplicate Blobs", wastedBytes: 4.2 * 1024 * 1024, path: "docs/assets/banner-copy.png", reason: "Exact SHA-256 duplicate of web/public/banner.png.", action: "Keep one canonical copy and symlink or reference it." },
+        { severity: "HIGH", category: "Oversized Asset", wastedBytes: 6.1 * 1024 * 1024, path: "fixtures/legacy-export.zip", reason: "Large archive committed directly to git history.", action: "Move to GitHub Releases or Git LFS." },
+        { severity: "MEDIUM", category: "Duplicate Blobs", wastedBytes: 920 * 1024, path: "mobile/fonts/Inter-Bold.ttf", reason: "Exact duplicate of web/fonts/Inter-Bold.ttf.", action: "Share from a single assets package." },
+        { severity: "MEDIUM", category: "Cache & Temp Artifacts", wastedBytes: 380 * 1024, path: "logs/debug-run.log", reason: "Runtime log accidentally checked in.", action: "Delete and add *.log to .gitignore." },
+      ];
+      render({ projectName: "Sample E-Commerce Monorepo", totalBytes: 62 * 1024 * 1024, wastedBytes: findings.reduce((a,b)=>a+b.wastedBytes,0), findings });
+    }
+
+    document.getElementById("sampleBtn").addEventListener("click", loadSample);
+    document.getElementById("runsSlider").addEventListener("input", (e) => {
+      document.getElementById("runsLabel").textContent = e.target.value;
+      if (currentReport) render(currentReport);
+    });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!currentReport) return;
+      const blob = new Blob([JSON.stringify(currentReport, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "wastelens-report.json";
+      a.click();
+    });
+
+    loadSample();
+  </script>
+</body>
+</html>

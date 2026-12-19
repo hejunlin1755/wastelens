@@ -1,0 +1,1526 @@
+{
+  "tool": "WasteLens v1.0.0",
+  "project_name": "knolo-core (real OSS benchmark)",
+  "scanned_at_utc": "2026-12-19T06:05:41+00:00",
+  "efficiency_score": 30,
+  "grade": "F",
+  "runs_per_month": 500,
+  "metrics": {
+    "total_files": 1962,
+    "total_bytes": 33746371,
+    "total_human": "32.2 MB",
+    "wasted_bytes": 20392636,
+    "wasted_human": "19.4 MB",
+    "waste_pct": 60.43,
+    "duplicate_groups": 111,
+    "duplicate_bytes": 492444,
+    "empty_files": 2,
+    "findings_count": 185
+  },
+  "annual_impact_if_fixed": {
+    "gb_per_clone": 0.018992,
+    "gb_per_year": 113.953,
+    "kwh_per_year": 6.837,
+    "kg_co2e_per_year": 2.393,
+    "est_usd_saved_per_year": 10.26
+  },
+  "waste_by_category": [
+    {
+      "category": "Oversized File",
+      "bytes": 19350184,
+      "human": "18.5 MB"
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "bytes": 550008,
+      "human": "537.1 KB"
+    },
+    {
+      "category": "Duplicate Blobs",
+      "bytes": 492444,
+      "human": "480.9 KB"
+    }
+  ],
+  "findings": [
+    {
+      "category": "Oversized File",
+      "severity": "HIGH",
+      "path": "experiments/kar-theory/results/results.json",
+      "wasted_bytes": 9943629,
+      "reason": "File is 9.5 MB; bloats every git clone and CI build.",
+      "action": "Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases."
+    },
+    {
+      "category": "Oversized File",
+      "severity": "HIGH",
+      "path": "experiments/kar-theory/fixtures/instances.json",
+      "wasted_bytes": 7304779,
+      "reason": "File is 7.0 MB; bloats every git clone and CI build.",
+      "action": "Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases."
+    },
+    {
+      "category": "Oversized File",
+      "severity": "MEDIUM",
+      "path": "experiments/kar-semantics/results/results.json",
+      "wasted_bytes": 2101776,
+      "reason": "File is 2.0 MB; bloats every git clone and CI build.",
+      "action": "Compress, convert to WebP/AVIF, or move to Git LFS / CDN / Releases."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/lib.rs",
+      "wasted_bytes": 130068,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/lib.rs` (sha256:0ddabb0609).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/lib.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/v5.cpython-312.pyc",
+      "wasted_bytes": 59111,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_v5.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 56581,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_kar_kite.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 44884,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kar_model.cpython-312.pyc",
+      "wasted_bytes": 40035,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kar_session.cpython-312.pyc",
+      "wasted_bytes": 39831,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/session.rs",
+      "wasted_bytes": 37647,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/session.rs` (sha256:1ddada3592).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/session.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_runtime.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 33915,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/model.rs",
+      "wasted_bytes": 32592,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/model.rs` (sha256:3d4484fba7).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/model.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kite.cpython-312.pyc",
+      "wasted_bytes": 30676,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kite/mod.rs",
+      "wasted_bytes": 30521,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kite/mod.rs` (sha256:be06a349e1).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kite/mod.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/tests/fixtures/kite-v1/cases.json",
+      "wasted_bytes": 26958,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/tests/fixtures/kite-v1/cases.json` (sha256:cfe4eb5fdd).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/tests/fixtures/kite-v1/cases.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_v5.cpython-312.pyc",
+      "wasted_bytes": 26860,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kar_cover.cpython-312.pyc",
+      "wasted_bytes": 26064,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/jsoncanon.cpython-312.pyc",
+      "wasted_bytes": 22589,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/cover.rs",
+      "wasted_bytes": 20468,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/cover.rs` (sha256:b3fa0d5d48).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/cover.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/runtime.cpython-312.pyc",
+      "wasted_bytes": 19971,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "examples/atomic_agents/__pycache__/test_atomic_agents_knolo.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 18924,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/icp-canister/src/lib.rs",
+      "wasted_bytes": 17298,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/src/lib.rs` (sha256:1587bae785).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/src/lib.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_kar_kite.cpython-312.pyc",
+      "wasted_bytes": 17016,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "examples/griptape/__pycache__/test_griptape_knolo.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 15824,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/json.rs",
+      "wasted_bytes": 14657,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/json.rs` (sha256:faece3e952).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/json.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/icp-canister/Cargo.lock",
+      "wasted_bytes": 13780,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/Cargo.lock` (sha256:61a94605ca).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/Cargo.lock` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kar_closure.cpython-312.pyc",
+      "wasted_bytes": 13430,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/tests/__pycache__/test_runtime.cpython-312.pyc",
+      "wasted_bytes": 13237,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/closure.rs",
+      "wasted_bytes": 12793,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/closure.rs` (sha256:8c6d9904d0).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/closure.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/src/knolo/__pycache__/kar_eval.cpython-312.pyc",
+      "wasted_bytes": 11783,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "packages/core-python/setuptools/__pycache__/build_meta.cpython-312.pyc",
+      "wasted_bytes": 11399,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "MEDIUM",
+      "path": "examples/griptape/__pycache__/knolo_tool.cpython-312.pyc",
+      "wasted_bytes": 11118,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/evaluate.rs",
+      "wasted_bytes": 10971,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/evaluate.rs` (sha256:6dbab00672).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/evaluate.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/tests/__pycache__/test_json_syntax.cpython-312-pytest-9.2.0.pyc",
+      "wasted_bytes": 7657,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/mastra/src/evidence.ts",
+      "wasted_bytes": 7526,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/src/evidence.ts` (sha256:1c0679906f).",
+      "action": "Reference `packages/ai-sdk/src/evidence.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "examples/atomic_agents/__pycache__/knolo_tool.cpython-312.pyc",
+      "wasted_bytes": 7211,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/App.tsx",
+      "wasted_bytes": 6808,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/App.tsx` (sha256:f7f45d4cb2).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/App.tsx` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/.pytest_cache/v/cache/nodeids",
+      "wasted_bytes": 6232,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/vocabulary.json",
+      "wasted_bytes": 5410,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/vocabulary.json` (sha256:ec8175b3e7).",
+      "action": "Reference `domains/contracts-v2/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/tests/__pycache__/test_json_syntax.cpython-312.pyc",
+      "wasted_bytes": 5091,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/src/knolo/__pycache__/models.cpython-312.pyc",
+      "wasted_bytes": 4343,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/app.css",
+      "wasted_bytes": 4315,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/app.css` (sha256:c3929fe0be).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/app.css` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/vocabulary.json",
+      "wasted_bytes": 3970,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/vocabulary.json` (sha256:ebd63f81e8).",
+      "action": "Reference `domains/operations-v2/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/vocabulary.json",
+      "wasted_bytes": 3596,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/vocabulary.json` (sha256:8e1a051252).",
+      "action": "Reference `domains/policy-v2/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/canister.ts",
+      "wasted_bytes": 3424,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/canister.ts` (sha256:22b57a99ae).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/canister.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/policy/knowledge.knolo",
+      "wasted_bytes": 2721,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/policy/dossier/knowledge.knolo` (sha256:bdfb04db3f).",
+      "action": "Reference `examples/kar-v6/policy/dossier/knowledge.knolo` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/contracts/knowledge.knolo",
+      "wasted_bytes": 2718,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/contracts/dossier/knowledge.knolo` (sha256:5b5e852478).",
+      "action": "Reference `examples/kar-v6/contracts/dossier/knowledge.knolo` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/operations/knowledge.knolo",
+      "wasted_bytes": 1952,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/operations/dossier/knowledge.knolo` (sha256:9936c7e25d).",
+      "action": "Reference `examples/kar-v6/operations/dossier/knowledge.knolo` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/contracts/knowledge.kar.json",
+      "wasted_bytes": 1910,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/contracts/dossier/knowledge.kar.json` (sha256:588157a95d).",
+      "action": "Reference `examples/kar-v6/contracts/dossier/knowledge.kar.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/policy/knowledge.kar.json",
+      "wasted_bytes": 1910,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/policy/dossier/knowledge.kar.json` (sha256:0aa36ccbea).",
+      "action": "Reference `examples/kar-v6/policy/dossier/knowledge.kar.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/vite.config.ts",
+      "wasted_bytes": 1835,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/vite.config.ts` (sha256:a9f830aefd).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/vite.config.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/src/knolo/__pycache__/__init__.cpython-312.pyc",
+      "wasted_bytes": 1632,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/src/knolo/__pycache__/errors.cpython-312.pyc",
+      "wasted_bytes": 1445,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/vocabulary.json",
+      "wasted_bytes": 1309,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/vocabulary.json` (sha256:b24ad75b05).",
+      "action": "Reference `domains/contracts-v3/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/operations/knowledge.kar.json",
+      "wasted_bytes": 1279,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/operations/dossier/knowledge.kar.json` (sha256:ef5ebfc060).",
+      "action": "Reference `examples/kar-v6/operations/dossier/knowledge.kar.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/conflict.json",
+      "wasted_bytes": 1201,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/conflict.json` (sha256:9cce72593a).",
+      "action": "Reference `domains/contracts-v2/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/src/knolo/__pycache__/tokenize.cpython-312.pyc",
+      "wasted_bytes": 1190,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-producers/mixed/plan.json",
+      "wasted_bytes": 1175,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-producers/contracts/plan.json` (sha256:3ff612738c).",
+      "action": "Reference `examples/kar-producers/contracts/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/conflict.json",
+      "wasted_bytes": 1149,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/conflict.json` (sha256:1f7be15d6c).",
+      "action": "Reference `domains/policy-v2/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/conflict.json",
+      "wasted_bytes": 1146,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/conflict.json` (sha256:27457ff885).",
+      "action": "Reference `domains/operations-v2/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/canisterConfig.test.ts",
+      "wasted_bytes": 1097,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/canisterConfig.test.ts` (sha256:0659e92432).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/canisterConfig.test.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/opposition.json",
+      "wasted_bytes": 1095,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/opposition.json` (sha256:809eee3f81).",
+      "action": "Reference `domains/contracts-v2/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/showcase-review.json",
+      "wasted_bytes": 1067,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).",
+      "action": "Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/showcase-review.json",
+      "wasted_bytes": 1067,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).",
+      "action": "Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/showcase-review.json",
+      "wasted_bytes": 1067,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/showcase-review.json` (sha256:bcefad1226).",
+      "action": "Reference `domains/contracts-v2/plans/showcase-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/qualification.json",
+      "wasted_bytes": 1060,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/qualification.json` (sha256:b94bd4975a).",
+      "action": "Reference `domains/contracts-v2/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/opposition.json",
+      "wasted_bytes": 1057,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/opposition.json` (sha256:b29b7afdd8).",
+      "action": "Reference `domains/operations-v2/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/opposition.json",
+      "wasted_bytes": 1046,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/opposition.json` (sha256:9d12da0154).",
+      "action": "Reference `domains/policy-v2/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/qualification.json",
+      "wasted_bytes": 1044,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/qualification.json` (sha256:ec69719044).",
+      "action": "Reference `domains/operations-v2/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/vocabulary.json",
+      "wasted_bytes": 1043,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/vocabulary.json` (sha256:7f38f273a4).",
+      "action": "Reference `domains/policy-v3/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v2/plans/termination-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/balanced-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/termination-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/balanced-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/termination-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/balanced-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/termination-review.json",
+      "wasted_bytes": 1037,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/balanced-review.json` (sha256:e3425a6abf).",
+      "action": "Reference `domains/contracts-v2/plans/balanced-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/qualification-review.json",
+      "wasted_bytes": 1035,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).",
+      "action": "Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/qualification-review.json",
+      "wasted_bytes": 1035,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).",
+      "action": "Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/qualification-review.json",
+      "wasted_bytes": 1035,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/qualification-review.json` (sha256:a88671cd0c).",
+      "action": "Reference `domains/contracts-v2/plans/qualification-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/qualification.json",
+      "wasted_bytes": 1034,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/qualification.json` (sha256:4ef2e11816).",
+      "action": "Reference `domains/policy-v2/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/vocabulary.json",
+      "wasted_bytes": 1031,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/vocabulary.json` (sha256:1cf693a416).",
+      "action": "Reference `domains/operations-v3/fixtures/vocabulary.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v3/plans/compliance-review.json",
+      "wasted_bytes": 1031,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/compliance-review.json` (sha256:9d03184746).",
+      "action": "Reference `domains/policy-v2/plans/compliance-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/plans/compliance-review.json",
+      "wasted_bytes": 1031,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/compliance-review.json` (sha256:9d03184746).",
+      "action": "Reference `domains/policy-v2/plans/compliance-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v3/plans/exception-review.json",
+      "wasted_bytes": 1029,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/exception-review.json` (sha256:53180fca82).",
+      "action": "Reference `domains/policy-v2/plans/exception-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/plans/exception-review.json",
+      "wasted_bytes": 1029,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/exception-review.json` (sha256:53180fca82).",
+      "action": "Reference `domains/policy-v2/plans/exception-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/support-only.json",
+      "wasted_bytes": 1005,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/support-only.json` (sha256:8759a34176).",
+      "action": "Reference `domains/contracts-v2/plans/support-only.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/support-only.json",
+      "wasted_bytes": 1005,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/support-only.json` (sha256:8759a34176).",
+      "action": "Reference `domains/contracts-v2/plans/support-only.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/support-only.json",
+      "wasted_bytes": 1005,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/support-only.json` (sha256:8759a34176).",
+      "action": "Reference `domains/contracts-v2/plans/support-only.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/amendment-review.json",
+      "wasted_bytes": 1004,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/amendment-review.json` (sha256:b6526daf1f).",
+      "action": "Reference `domains/contracts-v2/plans/amendment-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/amendment-review.json",
+      "wasted_bytes": 1004,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/amendment-review.json` (sha256:b6526daf1f).",
+      "action": "Reference `domains/contracts-v2/plans/amendment-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/amendment-review.json",
+      "wasted_bytes": 1004,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/amendment-review.json` (sha256:b6526daf1f).",
+      "action": "Reference `domains/contracts-v2/plans/amendment-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/plans/authority-review.json",
+      "wasted_bytes": 1003,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/authority-review.json` (sha256:f551edd833).",
+      "action": "Reference `domains/contracts-v2/plans/authority-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/plans/authority-review.json",
+      "wasted_bytes": 1003,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/authority-review.json` (sha256:f551edd833).",
+      "action": "Reference `domains/contracts-v2/plans/authority-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/plans/authority-review.json",
+      "wasted_bytes": 1003,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/plans/authority-review.json` (sha256:f551edd833).",
+      "action": "Reference `domains/contracts-v2/plans/authority-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v3/plans/current-policy.json",
+      "wasted_bytes": 999,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/current-policy.json` (sha256:29bf669775).",
+      "action": "Reference `domains/policy-v2/plans/current-policy.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/plans/current-policy.json",
+      "wasted_bytes": 999,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/plans/current-policy.json` (sha256:29bf669775).",
+      "action": "Reference `domains/policy-v2/plans/current-policy.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/canisterConfig.ts",
+      "wasted_bytes": 984,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/canisterConfig.ts` (sha256:b171c6bf26).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/canisterConfig.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v3/plans/exception-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/exception-review.json` (sha256:3adc9983a1).",
+      "action": "Reference `domains/operations-v2/plans/exception-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/plans/exception-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/exception-review.json` (sha256:3adc9983a1).",
+      "action": "Reference `domains/operations-v2/plans/exception-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/plans/exception-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/exception-review.json` (sha256:3adc9983a1).",
+      "action": "Reference `domains/operations-v2/plans/exception-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v3/plans/procedure-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/procedure-review.json` (sha256:2f565b7ae5).",
+      "action": "Reference `domains/operations-v2/plans/procedure-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/plans/procedure-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/procedure-review.json` (sha256:2f565b7ae5).",
+      "action": "Reference `domains/operations-v2/plans/procedure-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/plans/procedure-review.json",
+      "wasted_bytes": 980,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/procedure-review.json` (sha256:2f565b7ae5).",
+      "action": "Reference `domains/operations-v2/plans/procedure-review.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v3/plans/current-procedure.json",
+      "wasted_bytes": 950,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/current-procedure.json` (sha256:67aea06397).",
+      "action": "Reference `domains/operations-v2/plans/current-procedure.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/plans/current-procedure.json",
+      "wasted_bytes": 950,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/current-procedure.json` (sha256:67aea06397).",
+      "action": "Reference `domains/operations-v2/plans/current-procedure.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/plans/current-procedure.json",
+      "wasted_bytes": 950,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/plans/current-procedure.json` (sha256:67aea06397).",
+      "action": "Reference `domains/operations-v2/plans/current-procedure.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/contracts/plan.json",
+      "wasted_bytes": 939,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/contracts/dossier/plan.json` (sha256:60865c3379).",
+      "action": "Reference `examples/kar-v6/contracts/dossier/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/policy/plan.json",
+      "wasted_bytes": 939,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/policy/dossier/plan.json` (sha256:b62e062e87).",
+      "action": "Reference `examples/kar-v6/policy/dossier/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-ceg/json-import/plan.json",
+      "wasted_bytes": 936,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-ceg/claim-import/plan.json` (sha256:126afaa952).",
+      "action": "Reference `examples/kar-ceg/claim-import/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-ceg/manual/plan.json",
+      "wasted_bytes": 936,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-ceg/claim-import/plan.json` (sha256:126afaa952).",
+      "action": "Reference `examples/kar-ceg/claim-import/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/kar-v6/operations/plan.json",
+      "wasted_bytes": 886,
+      "reason": "Exact byte-for-byte duplicate of `examples/kar-v6/operations/dossier/plan.json` (sha256:a8f05c5335).",
+      "action": "Reference `examples/kar-v6/operations/dossier/plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "research/kar-1/integration/fixtures/support-opposition/support-opposition.plan.json",
+      "wasted_bytes": 883,
+      "reason": "Exact byte-for-byte duplicate of `research/kar-1/integration/fixtures/genuine-gap/genuine-gap.plan.json` (sha256:d1a7b79159).",
+      "action": "Reference `research/kar-1/integration/fixtures/genuine-gap/genuine-gap.plan.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/temporal.json",
+      "wasted_bytes": 866,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/temporal.json` (sha256:4cb8c6ddab).",
+      "action": "Reference `domains/contracts-v2/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/temporal.json",
+      "wasted_bytes": 859,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/temporal.json` (sha256:d09bcf612e).",
+      "action": "Reference `domains/operations-v2/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/temporal.json",
+      "wasted_bytes": 840,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/temporal.json` (sha256:d5cf5e16a7).",
+      "action": "Reference `domains/policy-v2/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/future.json",
+      "wasted_bytes": 835,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/future.json` (sha256:e20559ad5f).",
+      "action": "Reference `domains/contracts-v2/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/future.json",
+      "wasted_bytes": 828,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/future.json` (sha256:f67030e964).",
+      "action": "Reference `domains/operations-v2/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/future.json",
+      "wasted_bytes": 809,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/future.json` (sha256:836940c7fd).",
+      "action": "Reference `domains/policy-v2/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": ".pytest_cache/v/cache/nodeids",
+      "wasted_bytes": 804,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/authority.json",
+      "wasted_bytes": 795,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/authority.json` (sha256:480f7b3ccf).",
+      "action": "Reference `domains/contracts-v2/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/v2-patterns.json",
+      "wasted_bytes": 788,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/v2-patterns.json` (sha256:180beda5ae).",
+      "action": "Reference `domains/contracts-v3/fixtures/v2-patterns.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/authority.json",
+      "wasted_bytes": 784,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/authority.json` (sha256:8732f9b8dc).",
+      "action": "Reference `domains/operations-v2/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "experiments/kar-semantics/src/canonicalize.mjs",
+      "wasted_bytes": 783,
+      "reason": "Exact byte-for-byte duplicate of `experiments/kar-generalization/src/canonicalize.mjs` (sha256:9334c949fd).",
+      "action": "Reference `experiments/kar-generalization/src/canonicalize.mjs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/amendment.json",
+      "wasted_bytes": 771,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/amendment.json` (sha256:50b54cfe9d).",
+      "action": "Reference `domains/contracts-v2/fixtures/amendment.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/support.json",
+      "wasted_bytes": 771,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/support.json` (sha256:2ea104458b).",
+      "action": "Reference `domains/contracts-v2/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/authority.json",
+      "wasted_bytes": 768,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/authority.json` (sha256:f8fb6e07c2).",
+      "action": "Reference `domains/policy-v2/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/support.json",
+      "wasted_bytes": 764,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/support.json` (sha256:f62354d4e3).",
+      "action": "Reference `domains/operations-v2/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/support.json",
+      "wasted_bytes": 748,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/support.json` (sha256:c4e8dc0759).",
+      "action": "Reference `domains/policy-v2/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/conflict.json",
+      "wasted_bytes": 654,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/conflict.json` (sha256:f02d30e574).",
+      "action": "Reference `domains/contracts-v3/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/conflict.json",
+      "wasted_bytes": 642,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/conflict.json` (sha256:57a1930e50).",
+      "action": "Reference `domains/operations-v3/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/package.json",
+      "wasted_bytes": 633,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/package.json` (sha256:4866d9bd19).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/package.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/conflict.json",
+      "wasted_bytes": 627,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/conflict.json` (sha256:e89eabc7a7).",
+      "action": "Reference `domains/policy-v3/fixtures/conflict.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/v3-structures.json",
+      "wasted_bytes": 616,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/v3-structures.json` (sha256:8c8ab72dbf).",
+      "action": "Reference `domains/operations-v3/fixtures/v3-structures.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/temporal.json",
+      "wasted_bytes": 555,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/temporal.json` (sha256:444b8ca0aa).",
+      "action": "Reference `domains/operations-v3/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/icp-canister/knolo_icp.did",
+      "wasted_bytes": 555,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/knolo_icp.did` (sha256:8eaf165fe6).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-icp-canister/knolo_icp.did` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/opposition.json",
+      "wasted_bytes": 547,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/opposition.json` (sha256:3c4d60942c).",
+      "action": "Reference `domains/contracts-v3/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v3/fixtures/gap.json",
+      "wasted_bytes": 544,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/gap.json` (sha256:aba3726d2f).",
+      "action": "Reference `domains/operations-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/gap.json",
+      "wasted_bytes": 544,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/gap.json` (sha256:aba3726d2f).",
+      "action": "Reference `domains/operations-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations/fixtures/gap.json",
+      "wasted_bytes": 544,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v2/fixtures/gap.json` (sha256:aba3726d2f).",
+      "action": "Reference `domains/operations-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/qualification.json",
+      "wasted_bytes": 543,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/qualification.json` (sha256:60c4fcc07a).",
+      "action": "Reference `domains/contracts-v3/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/qualification.json",
+      "wasted_bytes": 543,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/qualification.json` (sha256:91fb132fd6).",
+      "action": "Reference `domains/operations-v3/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/temporal.json",
+      "wasted_bytes": 542,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/temporal.json` (sha256:204158d2e3).",
+      "action": "Reference `domains/contracts-v3/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/opposition.json",
+      "wasted_bytes": 541,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/opposition.json` (sha256:e3a61fe309).",
+      "action": "Reference `domains/operations-v3/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/future.json",
+      "wasted_bytes": 536,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/future.json` (sha256:044784dcaf).",
+      "action": "Reference `domains/operations-v3/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/qualification.json",
+      "wasted_bytes": 533,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/qualification.json` (sha256:bd60463c66).",
+      "action": "Reference `domains/policy-v3/fixtures/qualification.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v3/fixtures/gap.json",
+      "wasted_bytes": 531,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/gap.json` (sha256:6fe8f595b0).",
+      "action": "Reference `domains/contracts-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/gap.json",
+      "wasted_bytes": 531,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/gap.json` (sha256:6fe8f595b0).",
+      "action": "Reference `domains/contracts-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts/fixtures/gap.json",
+      "wasted_bytes": 531,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v2/fixtures/gap.json` (sha256:6fe8f595b0).",
+      "action": "Reference `domains/contracts-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/support.json",
+      "wasted_bytes": 531,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/support.json` (sha256:18d9f3b951).",
+      "action": "Reference `domains/operations-v3/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/temporal.json",
+      "wasted_bytes": 530,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/temporal.json` (sha256:0475033a55).",
+      "action": "Reference `domains/policy-v3/fixtures/temporal.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/authority.json",
+      "wasted_bytes": 526,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/authority.json` (sha256:8ee2ff51c4).",
+      "action": "Reference `domains/operations-v3/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/future.json",
+      "wasted_bytes": 523,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/future.json` (sha256:defc170445).",
+      "action": "Reference `domains/contracts-v3/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v3/fixtures/gap.json",
+      "wasted_bytes": 523,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/gap.json` (sha256:0e267481c9).",
+      "action": "Reference `domains/policy-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/gap.json",
+      "wasted_bytes": 523,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/gap.json` (sha256:0e267481c9).",
+      "action": "Reference `domains/policy-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy/fixtures/gap.json",
+      "wasted_bytes": 523,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v2/fixtures/gap.json` (sha256:0e267481c9).",
+      "action": "Reference `domains/policy-v2/fixtures/gap.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/opposition.json",
+      "wasted_bytes": 522,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/opposition.json` (sha256:2b0fed1708).",
+      "action": "Reference `domains/policy-v3/fixtures/opposition.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/support.json",
+      "wasted_bytes": 518,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/support.json` (sha256:78c26b6325).",
+      "action": "Reference `domains/contracts-v3/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/authority.json",
+      "wasted_bytes": 517,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/authority.json` (sha256:1cb8d2a89a).",
+      "action": "Reference `domains/contracts-v3/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/future.json",
+      "wasted_bytes": 511,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/future.json` (sha256:d80686a1a3).",
+      "action": "Reference `domains/policy-v3/fixtures/future.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/support.json",
+      "wasted_bytes": 509,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/support.json` (sha256:034d8e19e2).",
+      "action": "Reference `domains/policy-v3/fixtures/support.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/policy-v4/fixtures/authority.json",
+      "wasted_bytes": 504,
+      "reason": "Exact byte-for-byte duplicate of `domains/policy-v3/fixtures/authority.json` (sha256:c60d7555d3).",
+      "action": "Reference `domains/policy-v3/fixtures/authority.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/contracts-v4/fixtures/amendment.json",
+      "wasted_bytes": 500,
+      "reason": "Exact byte-for-byte duplicate of `domains/contracts-v3/fixtures/amendment.json` (sha256:8203b33cd4).",
+      "action": "Reference `domains/contracts-v3/fixtures/amendment.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "domains/operations-v4/fixtures/v2-patterns.json",
+      "wasted_bytes": 470,
+      "reason": "Exact byte-for-byte duplicate of `domains/operations-v3/fixtures/v2-patterns.json` (sha256:27ba9115da).",
+      "action": "Reference `domains/operations-v3/fixtures/v2-patterns.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/tsconfig.json",
+      "wasted_bytes": 466,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/tsconfig.json` (sha256:0189cd5bd7).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "gemini-extension.json",
+      "wasted_bytes": 421,
+      "reason": "Exact byte-for-byte duplicate of `examples/gemini/gemini-extension.json` (sha256:01924ab474).",
+      "action": "Reference `examples/gemini/gemini-extension.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/core-rust/src/kar/mod.rs",
+      "wasted_bytes": 417,
+      "reason": "Exact byte-for-byte duplicate of `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/mod.rs` (sha256:0540528386).",
+      "action": "Reference `packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/mod.rs` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/src/vite-env.d.ts",
+      "wasted_bytes": 343,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/src/vite-env.d.ts` (sha256:41e1e96605).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/src/vite-env.d.ts` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/box/tsconfig.json",
+      "wasted_bytes": 341,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/tsconfig.json` (sha256:4adc3bd523).",
+      "action": "Reference `packages/ai-sdk/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/code/tsconfig.json",
+      "wasted_bytes": 341,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/tsconfig.json` (sha256:4adc3bd523).",
+      "action": "Reference `packages/ai-sdk/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/mastra/tsconfig.json",
+      "wasted_bytes": 341,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/tsconfig.json` (sha256:4adc3bd523).",
+      "action": "Reference `packages/ai-sdk/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/mcp/tsconfig.json",
+      "wasted_bytes": 341,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/tsconfig.json` (sha256:4adc3bd523).",
+      "action": "Reference `packages/ai-sdk/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/openai-agents/tsconfig.json",
+      "wasted_bytes": 341,
+      "reason": "Exact byte-for-byte duplicate of `packages/ai-sdk/tsconfig.json` (sha256:4adc3bd523).",
+      "action": "Reference `packages/ai-sdk/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/windows-node-ci-pack/verification/verified-answer.json",
+      "wasted_bytes": 331,
+      "reason": "Exact byte-for-byte duplicate of `examples/windows-node-ci-pack/verification/search.cite.json` (sha256:8e08db83e0).",
+      "action": "Reference `examples/windows-node-ci-pack/verification/search.cite.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/frontend/index.html",
+      "wasted_bytes": 303,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/frontend/index.html` (sha256:3541d5c163).",
+      "action": "Reference `examples/icp-knowledge-canister/frontend/index.html` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": ".pytest_cache/README.md",
+      "wasted_bytes": 302,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/.pytest_cache/README.md",
+      "wasted_bytes": 302,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/reflex/tsconfig.json",
+      "wasted_bytes": 299,
+      "reason": "Exact byte-for-byte duplicate of `packages/evidence-gate/tsconfig.json` (sha256:ee7ab1a73d).",
+      "action": "Reference `packages/evidence-gate/tsconfig.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "examples/windows-node-ci-pack/verification/policy.json",
+      "wasted_bytes": 292,
+      "reason": "Exact byte-for-byte duplicate of `examples/solana-token-2022-security-pack/verification/policy.json` (sha256:5193117425).",
+      "action": "Reference `examples/solana-token-2022-security-pack/verification/policy.json` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Duplicate Blobs",
+      "severity": "MEDIUM",
+      "path": "packages/cli/templates/icp-knowledge-canister/knowledge/alpha.md",
+      "wasted_bytes": 270,
+      "reason": "Exact byte-for-byte duplicate of `examples/icp-knowledge-canister/knowledge/alpha.md` (sha256:0e97a4ffcb).",
+      "action": "Reference `examples/icp-knowledge-canister/knowledge/alpha.md` instead of storing a duplicate copy."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": ".pytest_cache/CACHEDIR.TAG",
+      "wasted_bytes": 191,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/.pytest_cache/CACHEDIR.TAG",
+      "wasted_bytes": 191,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "examples/flight-ops/sample.log",
+      "wasted_bytes": 95,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": ".pytest_cache/.gitignore",
+      "wasted_bytes": 37,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    },
+    {
+      "category": "Cache & Temp Artifacts",
+      "severity": "LOW",
+      "path": "packages/core-python/.pytest_cache/.gitignore",
+      "wasted_bytes": 37,
+      "reason": "Generated cache/temp/log file that should not live in source control.",
+      "action": "Delete locally and add pattern to .gitignore."
+    }
+  ]
+}
